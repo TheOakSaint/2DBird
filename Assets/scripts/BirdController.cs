@@ -26,7 +26,31 @@ public class BirdController : MonoBehaviour
     float hungerRecoverRate = 2.0f;
     float hungerDepletion = 0.1f;
 
+    //health variables
+    int maxHealth = 5;
+    int currentHealth;
+    public int health { get { return currentHealth; } }
+
+    bool isInvincible;
+    float invincibleTimer;
+    public float timeInvincible;
+
+    int blinkState;
+    Color transparent;
+    Color normal;
+    Color[] blink;
+    float blinkTimer;
+    float blinkTime = 0.1f;
+
+    bool inKnockback;
+    float knockbackTimer;
+    public float knockbackTime;
+
     Rigidbody2D rigidbody2d;
+
+    SpriteRenderer spr;
+
+    Collider2D birdCollider;
 
     Animator animator;
 
@@ -43,7 +67,16 @@ public class BirdController : MonoBehaviour
         flyMeterTimer = flyMeter;
         hungerMeterTimer = hungerMeter;
         animator = GetComponent<Animator>();
-
+        currentHealth = maxHealth;
+        isInvincible = false;
+        inKnockback = false;
+        spr = GetComponent<SpriteRenderer>();
+        blinkState = 0;
+        transparent = new Color(spr.color.r, spr.color.g, spr.color.b, 0f);
+        normal = new Color(spr.color.r, spr.color.g, spr.color.b, spr.color.a);
+        blink = new Color[]{ transparent, normal };
+        blinkTimer = blinkTime;
+        birdCollider = GetComponent<Collider2D>();
     }
 
     // Update is called once per frame
@@ -103,21 +136,65 @@ public class BirdController : MonoBehaviour
         animator.SetBool("isGliding", isFlyDepleted() || !Input.GetKey(KeyCode.Space));
         UIStaminaBar.instance.setValue(flyMeterTimer / flyMeter);
         UIHungerBar.instance.setValue(hungerMeterTimer / hungerMeter);
+
+        if (isInvincible)
+        {
+            if (blinkTimer == blinkTime)
+            {
+                spr.color = blink[blinkState];
+                blinkState = (blinkState + 1) % 2;
+                blinkTimer -= Time.deltaTime;
+            } 
+            else if(blinkTimer < 0)
+            {
+                blinkTimer = blinkTime;
+            }
+            else
+            {
+                blinkTimer -= Time.deltaTime;
+            }
+
+            gameObject.layer = LayerMask.NameToLayer("Invincible");
+
+            invincibleTimer -= Time.deltaTime;
+            if (invincibleTimer < 0)
+            {
+                isInvincible = false;
+                blinkState = 0;
+                spr.color = normal;
+            }
+        } 
+        else
+        {
+            gameObject.layer = LayerMask.NameToLayer("Default");
+        }
+
+        if (inKnockback)
+        {
+            knockbackTimer -= Time.deltaTime;
+            if(knockbackTimer < 0)
+            {
+                inKnockback = false;
+            }
+        }
     }
 
     private void FixedUpdate()
     {
-        if (flight)
+        if (!inKnockback)
         {
-            Fly();
-        }
-        rigidbody2d.velocity = new Vector2(speed * horizontal, rigidbody2d.velocity.y);
+            if (flight)
+            {
+                Fly();
+            }
 
-        if (rigidbody2d.velocity.y < 0 && Input.GetKey(KeyCode.W))
-        {
-            rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x * 1.5f, rigidbody2d.velocity.y * 0.8f);
-        }        
-        
+            rigidbody2d.velocity = new Vector2(speed * horizontal, rigidbody2d.velocity.y);
+
+            if (rigidbody2d.velocity.y < 0 && Input.GetKey(KeyCode.W))
+            {
+                rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x * 1.5f, rigidbody2d.velocity.y * 0.8f);
+            }
+        }
     }
 
     void Fly()
@@ -220,5 +297,32 @@ public class BirdController : MonoBehaviour
         {
             hungerMeterTimer += hungerRecoverRate;
         }
+    }
+
+    public void ChangeHealth(int amount)
+    {
+        if(amount < 0)
+        {
+            if (isInvincible)
+            {
+                return;
+            }
+            else
+            {
+                inKnockback = true;
+                knockbackTimer = knockbackTime;
+            }
+
+            isInvincible = true;
+            invincibleTimer = timeInvincible;
+            HealthStates.instance.Damaged();
+        }
+
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
+    }
+
+    public bool IsInvicible()
+    {
+        return isInvincible;
     }
 }

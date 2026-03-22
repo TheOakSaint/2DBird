@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AstarPathfindingProjectEditor", "AstarPathfindingProjectEditor.csproj", "{79125980-D4E6-5C68-C284-ADB8C415DF3A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TextToTMP.Editor", "TextToTMP.Editor.csproj", "{2E8A470F-394E-65E4-226D-BE25DA682339}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PackageToolsEditor", "PackageToolsEditor.csproj", "{1515BF3D-5B09-28CA-AF78-4558A8BFB56C}"
 EndProject
 Global
@@ -27,6 +29,10 @@ Global
 		{79125980-D4E6-5C68-C284-ADB8C415DF3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{79125980-D4E6-5C68-C284-ADB8C415DF3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{79125980-D4E6-5C68-C284-ADB8C415DF3A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E8A470F-394E-65E4-226D-BE25DA682339}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E8A470F-394E-65E4-226D-BE25DA682339}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E8A470F-394E-65E4-226D-BE25DA682339}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E8A470F-394E-65E4-226D-BE25DA682339}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1515BF3D-5B09-28CA-AF78-4558A8BFB56C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1515BF3D-5B09-28CA-AF78-4558A8BFB56C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1515BF3D-5B09-28CA-AF78-4558A8BFB56C}.Release|Any CPU.ActiveCfg = Release|Any CPU

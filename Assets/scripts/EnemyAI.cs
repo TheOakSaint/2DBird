@@ -26,6 +26,8 @@ public class EnemyAI : MonoBehaviour
     Seeker seeker;
     Rigidbody2D rb;
 
+    public float knockbackForce;
+
 
     // Start is called before the first frame update
     void Start()
@@ -57,15 +59,27 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void OnCollisionEnter2D(Collision2D other)
     {
-        //Debug.Log(path.vectorPath[currentWaypoint + 1]);
-        //Debug.Log(path.vectorPath.Count + "d");
-        //Debug.Log(currentWaypoint + "w");
-        //Debug.Log((Vector2)path.vectorPath[currentWaypoint] - rb.position);
-        playerDistance = Vector2.Distance(targetPlayer.position,rb.position);
+        BirdController controller = other.collider.GetComponent<BirdController>();
+
+        if(controller != null)
+        {
+            bool isInvincible = controller.IsInvicible();
+            controller.ChangeHealth(-1);
+            Vector2 direction = (other.rigidbody.position - rb.position).normalized;
+            Vector2 knockback = direction * knockbackForce;
+            if (!isInvincible)
+            {
+                other.rigidbody.AddForce(knockback);
+            }
+        }
     }
 
+    private void Update()
+    {
+        playerDistance = Vector2.Distance(targetPlayer.position, rb.position);
+    }
     // Update is called once per frame
     void FixedUpdate()
     {

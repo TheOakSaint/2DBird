@@ -10,6 +10,7 @@ public class Worm : MonoBehaviour
     void Start()
     {
         animator = gameObject.GetComponent<Animator>();
+        gameObject.layer = LayerMask.NameToLayer("Default");
     }
 
     private void OnTriggerEnter2D(Collider2D other)
